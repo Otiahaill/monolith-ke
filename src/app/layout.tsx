@@ -21,33 +21,40 @@ const serif = Cormorant_Garamond({
   variable: "--font-serif",
 });
 
-const siteUrl = getSiteUrl();
-
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Monolith KE — Light & Burning Light",
-    template: "%s · Monolith KE",
-  },
-  description:
-    "Hand-cast architectural concrete candles and Edison filament lamps from the Monolith KE studio in Nairobi. Prices in KES.",
-  icons: { icon: "/favicon.ico" },
-  openGraph: {
-    title: "Monolith KE — Light & Burning Light",
-    description: "Hand-cast concrete lighting and candles. Studio Nairobi. Prices in KES.",
-    type: "website",
-    siteName: "Monolith KE",
-    images: [{ url: "/og-monolith.png", width: 1200, height: 630, type: "image/png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Monolith KE — Light & Burning Light",
-    description: "Hand-cast concrete lighting and candles. Studio Nairobi.",
-    images: ["/og-monolith.png"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = getSiteUrl();
+  const ogImage = `${siteUrl}/og-monolith.png`;
+  const title = "Monolith KE — Light & Burning Light";
+  const description =
+    "Hand-cast architectural concrete candles and Edison filament lamps from the Monolith KE studio in Nairobi. Prices in KES.";
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: "%s · Monolith KE",
+    },
+    description,
+    icons: { icon: "/favicon.ico" },
+    alternates: { canonical: siteUrl },
+    openGraph: {
+      title,
+      description: "Hand-cast concrete lighting and candles. Studio Nairobi. Prices in KES.",
+      type: "website",
+      url: siteUrl,
+      siteName: "Monolith KE",
+      images: [{ url: ogImage, width: 1200, height: 630, type: "image/png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: "Hand-cast concrete lighting and candles. Studio Nairobi.",
+      images: [ogImage],
+    },
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, products] = await Promise.all([getSettings(), listProducts()]);

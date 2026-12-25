@@ -385,6 +385,41 @@ h2 {
   gap: 18px;
 }
 
+.b2b-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.b2b-sample {
+  margin-top: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.b2b-sample h2 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.b2b-sample .btn {
+  justify-self: start;
+}
+
+.b2b-more {
+  margin: 20px 0 0;
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.card-copy {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .faq-list details {
   border-top: 1px solid var(--line);
   padding: 14px 0;
@@ -593,6 +628,11 @@ input[type="file"] {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .b2b-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
   .card img {
     aspect-ratio: 4 / 5;
   }
@@ -616,5 +656,19 @@ input[type="file"] {
 
   .hero-visual {
     min-height: 220px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .b2b-sample {
+    padding: 20px;
+  }
+
+  .b2b-sample .btn {
+    width: 100%;
+    justify-self: stretch;
   }
 }

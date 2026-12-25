@@ -53,10 +53,10 @@ export function buildOrderMessage(input: {
 
 export function b2bEnquiryMessage(kind: "candle-pack" | "space-glow" | "sample"): string {
   if (kind === "candle-pack") {
-    return "Hello Monolith KE, I would like to enquire about the 10-Piece Concrete Candle Pack at KES 15,000, including complimentary Nairobi delivery, custom kraft-wrap stickers, and a KRA / eTIMS invoice.";
+    return "Hello Monolith KE, I would like to enquire about the 10-Piece Concrete Candle Pack at KES 15,000. Please include complimentary Nairobi delivery and a KRA / eTIMS invoice.";
   }
   if (kind === "space-glow") {
-    return "Hello Monolith KE, I would like to enquire about the Space Glow Pack (6 concrete Edison lamps + 6 concrete pillar candles) at KES 32,000, including complimentary Nairobi delivery and a KRA / eTIMS invoice.";
+    return "Hello Monolith KE, I would like to enquire about the Space Glow Pack (6 concrete Edison lamps + 6 concrete pillar candles) at KES 32,000. Please include complimentary Nairobi delivery and a KRA / eTIMS invoice.";
   }
-  return "Hello Monolith KE, I would like to try 1 sample in my space. I understand the sample is free if I order 10 or more pieces.";
+  return "Hello Monolith KE, I would like to try 1 sample in my space. I understand the sample is free if I order 10 or more pieces, with complimentary Nairobi delivery and a KRA / eTIMS invoice on the full order.";
 }

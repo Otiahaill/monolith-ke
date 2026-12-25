@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { B2BPackGrid, B2BSampleCard } from "@/components/B2BPacks";
 import { ProductCard } from "@/components/ProductCard";
 import { FAQ_ITEMS } from "@/lib/constants";
-import { formatKes } from "@/lib/money";
 import { getSettings, listProducts } from "@/lib/storage";
 
 export default async function HomePage() {
@@ -45,8 +45,8 @@ export default async function HomePage() {
               <h2>Concrete pillar candles</h2>
             </div>
             <p className="muted">
-              From KES 1,800. Pair KES 3,200 · Trio KES 4,600. Kraft wrap and three signature
-              stickers.
+              Singles from KES 1,800. Pair of 2 is KES 3,200. Trio of 3 is KES 4,600. Kraft wrap
+              and three signature stickers.
             </p>
           </div>
           <div className="grid">
@@ -77,20 +77,30 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap split">
-          <article className="panel">
-            <p className="eyebrow">Hospitality</p>
-            <h3>B2B packs for rooms that stay lit</h3>
-            <p>
-              A 10-piece concrete candle pack is {formatKes(15000)}. The Space Glow Pack of 6 lamps
-              and 6 candles is {formatKes(32000)}. Complimentary Nairobi delivery and KRA / eTIMS
-              formal invoices. Try 1 sample in your space — free if you order 10+.
+      <section className="section" id="b2b">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Hospitality</p>
+              <h2>B2B packs for rooms that stay lit</h2>
+            </div>
+            <p className="muted">
+              Add a pack to the bag, or enquire on WhatsApp. Complimentary Nairobi delivery and
+              KRA / eTIMS invoices on every hospitality order.
             </p>
-            <Link className="btn" href="/b2b">
-              View B2B &amp; Hospitality
+          </div>
+          <B2BPackGrid />
+          <B2BSampleCard />
+          <p className="b2b-more">
+            <Link className="text-link" href="/b2b">
+              Open the full B2B &amp; Hospitality page
             </Link>
-          </article>
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
           <article className="panel">
             <p className="eyebrow">Keep the vessel</p>
             <h3>Craft, guarantees, refills</h3>

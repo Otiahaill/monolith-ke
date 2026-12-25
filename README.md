@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - B2B: `/b2b`
 - Studio manager: `/admin`
 
-On first boot the app creates `data/monolith.sqlite` and seeds the six catalogue pieces if the database is empty. Deleted products are not re-seeded.
+On first boot the app creates `data/monolith.sqlite` and seeds the seven catalogue pieces if the database is empty. Deleted products are not re-seeded. Existing catalogues receive a one-time split of the candle pair and trio into separate products.
 
 ### Admin access
 
@@ -85,7 +85,7 @@ Or use the combined script:
 npm run deploy
 ```
 
-When `DB` and `MEDIA` bindings are present, the app uses Cloudflare D1 and R2 automatically. Uploaded product images are stored in R2 and served from `/api/media/[key]`.
+When `DB` and `MEDIA` bindings are present, the app uses Cloudflare D1 and R2 automatically. Uploaded product images are stored in R2 and served from `/api/media/[key]`. Set `NEXT_PUBLIC_SITE_URL` to `https://monolith-ke.drianotiato.workers.dev` so Open Graph and WhatsApp previews use the live HTTPS origin.
 
 You can also connect the GitHub repository to Cloudflare Workers Builds. Set the build command to `npx opennextjs-cloudflare build` and deploy the generated Worker. After GitHub has the code, Cloudflare still needs the D1 database, R2 bucket, and `ADMIN_PASSCODE` secret before the live studio manager will accept sign-in.
 
