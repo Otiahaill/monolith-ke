@@ -102,4 +102,4 @@ You can also connect the GitHub repository to Cloudflare Workers Builds. Set the
 
 ## Ordering
 
-Shoppers add pieces to the bag and keep browsing. When the bag has at least one item, a floating **Complete Purchase** pill appears. Checkout opens WhatsApp with the full order breakdown. Core Nairobi delivery is KES 300, or free from KES 4,500. Outskirts / upcountry is KES 450. Studio pickup is free.
+Shoppers add pieces to the bag from the homepage cards, including quantity steppers, without opening a product page. Batch 01 lamp cards also offer a KES 500 VIP pass. When the bag has at least one item, a floating **Complete Purchase** pill appears. Checkout opens WhatsApp with the full order breakdown. Core Nairobi delivery is KES 300, or free from KES 4,500. Outskirts / upcountry is KES 450. Studio pickup is free.

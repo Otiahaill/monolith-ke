@@ -123,7 +123,7 @@ export function ProductPurchase({ product }: { product: Product }) {
           +
         </button>
       </div>
-      <button className="btn btn-amber" type="button" onClick={addToBag}>
+      <button className="btn btn-amber btn-block" type="button" onClick={addToBag}>
         Add to Bag
       </button>
     </div>
