@@ -48,9 +48,21 @@ body {
   color: var(--ink);
 }
 
+html {
+  scroll-padding-bottom: 104px;
+}
+
 body {
   font-family: var(--font-sans), "Segoe UI", sans-serif;
   letter-spacing: 0.01em;
+}
+
+body.has-bag {
+  padding-bottom: 92px;
+}
+
+body.has-bag .grid {
+  padding-bottom: 28px;
 }
 
 a {
@@ -263,13 +275,66 @@ h2 {
   overflow: hidden;
 }
 
+.card-media {
+  display: block;
+}
+
 .card img {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 4;
 }
 
 .card-body,
 .panel {
   padding: 18px;
+}
+
+.card-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.details-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.details-link:hover {
+  color: var(--amber);
+}
+
+.card-stepper {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, var(--card));
+}
+
+.in-bag {
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.card-stepper .qty {
+  justify-content: space-between;
+}
+
+.card-stepper .qty span {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .badge {
@@ -293,6 +358,11 @@ h2 {
   gap: 10px;
   flex-wrap: wrap;
   margin-top: 14px;
+}
+
+.card-actions {
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .btn {
@@ -340,18 +410,22 @@ h2 {
 
 .floating-bag {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 16px;
+  left: 16px;
+  bottom: 16px;
   z-index: 50;
   background: var(--amber);
   color: var(--amber-ink);
   border: 0;
   min-height: 52px;
-  padding: 0 18px;
+  padding: 10px 16px;
   font-weight: 700;
+  font-size: 15px;
   letter-spacing: 0.02em;
   box-shadow: var(--shadow);
   cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .floating-bag.pulse {
@@ -360,15 +434,13 @@ h2 {
 
 @keyframes bag-pulse {
   0% {
-    transform: scale(0.92);
-    opacity: 0.4;
+    transform: scale(0.96);
   }
   60% {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);
-    opacity: 1;
   }
 }
 
@@ -410,16 +482,24 @@ h2 {
 
 .bag-line {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 12px;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
   background: var(--card);
-  padding: 10px;
+  padding: 8px;
 }
 
 .bag-line img {
-  width: 72px;
-  height: 88px;
+  width: 64px;
+  height: 80px;
   object-fit: cover;
+}
+
+.bag-line .stack {
+  gap: 4px;
+}
+
+.bag-line .note {
+  font-size: 12px;
 }
 
 .qty {
@@ -428,8 +508,8 @@ h2 {
 
 .qty button,
 .chip {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .chip.active {
@@ -484,6 +564,20 @@ input[type="file"] {
   padding: 36px 0 80px;
 }
 
+@media (max-width: 420px) {
+  .floating-bag {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  .floating-bag {
+    left: auto;
+    min-width: 340px;
+  }
+}
+
 @media (min-width: 860px) {
   .nav-links {
     display: flex;
@@ -498,6 +592,10 @@ input[type="file"] {
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .card img {
+    aspect-ratio: 4 / 5;
+  }
 }
 
 @media (max-width: 859px) {
@@ -510,5 +608,13 @@ input[type="file"] {
     flex-direction: column;
     gap: 12px;
     padding: 0 16px 16px;
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero-visual {
+    min-height: 220px;
   }
 }

@@ -19,7 +19,7 @@
     {
       "binding": "DB",
       "database_name": "monolith-db",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "082cac39-55b2-4641-84b4-c29f66e74850",
       "migrations_dir": "d1"
     }
   ],

@@ -1,11 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
 import { formatKes } from "@/lib/money";
 import { buildOrderMessage, whatsappHref } from "@/lib/whatsapp";
 import { useStore } from "./StoreProvider";
 
 export function FloatingBag() {
   const { bagCount, subtotalKes, setDrawerOpen, pulse } = useStore();
+
+  useEffect(() => {
+    document.body.classList.toggle("has-bag", bagCount >= 1);
+    return () => document.body.classList.remove("has-bag");
+  }, [bagCount]);
+
   if (bagCount < 1) return null;
   return (
     <button
@@ -50,6 +57,7 @@ export function BagDrawer() {
     deliveryArea,
   });
   const href = whatsappHref(settings.whatsappNumber, message);
+  const nairobiFee = subtotalKes >= 4500 ? "FREE" : "KES 300";
 
   return (
     <>
@@ -73,11 +81,19 @@ export function BagDrawer() {
                 {item.preorderNote ? <span className="note">{item.preorderNote}</span> : null}
                 <span>{formatKes(item.unitPriceKes)}</span>
                 <div className="qty">
-                  <button type="button" onClick={() => updateQuantity(item.key, item.quantity - 1)}>
+                  <button
+                    type="button"
+                    aria-label={`Decrease ${item.name}`}
+                    onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                  >
                     −
                   </button>
                   <span>{item.quantity}</span>
-                  <button type="button" onClick={() => updateQuantity(item.key, item.quantity + 1)}>
+                  <button
+                    type="button"
+                    aria-label={`Increase ${item.name}`}
+                    onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                  >
                     +
                   </button>
                   <button type="button" onClick={() => removeItem(item.key)}>
@@ -97,7 +113,7 @@ export function BagDrawer() {
                 checked={delivery === "nairobi"}
                 onChange={() => setDelivery("nairobi")}
               />{" "}
-              Core Nairobi Delivery ({subtotalKes >= 4500 ? "FREE" : "KES 300"})
+              Core Nairobi — {nairobiFee}
             </label>
             <label>
               <input
@@ -106,7 +122,7 @@ export function BagDrawer() {
                 checked={delivery === "upcountry"}
                 onChange={() => setDelivery("upcountry")}
               />{" "}
-              Nairobi Outskirts / Upcountry (KES 450)
+              Outskirts / Upcountry — KES 450
             </label>
             <label>
               <input
@@ -115,7 +131,7 @@ export function BagDrawer() {
                 checked={delivery === "pickup"}
                 onChange={() => setDelivery("pickup")}
               />{" "}
-              Nairobi Studio Pickup (Free)
+              Studio Pickup — Free
             </label>
           </fieldset>
 
