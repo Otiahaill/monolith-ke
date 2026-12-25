@@ -28,5 +28,8 @@
       "binding": "MEDIA",
       "bucket_name": "monolith-media"
     }
-  ]
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://monolith-ke.drianotiato.workers.dev"
+  }
 }

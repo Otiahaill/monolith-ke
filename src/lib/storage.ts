@@ -181,12 +181,14 @@ async function initialiseStore(): Promise<void> {
       await cf.DB.prepare(statement).bind().run();
     }
     await seedIfNeeded({ kind: "d1", db: cf.DB });
+    await ensureSplitCandleCatalog({ kind: "d1", db: cf.DB });
     return;
   }
 
   const db = await getNodeDb();
   for (const statement of SCHEMA_STATEMENTS) db.exec(statement);
   await seedIfNeeded({ kind: "node", db });
+  await ensureSplitCandleCatalog({ kind: "node", db });
 }
 
 async function seedIfNeeded(
@@ -229,6 +231,89 @@ async function seedIfNeeded(
   } else {
     store.db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").run("seeded", "1");
   }
+}
+
+const PAIR_TRIO_SPLIT_KEY = "catalog_pair_trio_split";
+
+async function readMeta(
+  store: { kind: "d1"; db: D1Like } | { kind: "node"; db: NodeSqlite },
+  key: string,
+): Promise<string | null> {
+  if (store.kind === "d1") {
+    const row = await d1First<{ value: string }>(store.db, "SELECT value FROM meta WHERE key = ?", [
+      key,
+    ]);
+    return row?.value ?? null;
+  }
+  const row = store.db.prepare("SELECT value FROM meta WHERE key = ?").get(key) as
+    | { value: string }
+    | undefined;
+  return row?.value ?? null;
+}
+
+async function writeMeta(
+  store: { kind: "d1"; db: D1Like } | { kind: "node"; db: NodeSqlite },
+  key: string,
+  value: string,
+) {
+  if (store.kind === "d1") {
+    await d1Run(store.db, "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", [key, value]);
+    return;
+  }
+  store.db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").run(key, value);
+}
+
+async function findProductBySlug(
+  store: { kind: "d1"; db: D1Like } | { kind: "node"; db: NodeSqlite },
+  slug: string,
+): Promise<ProductRow | null> {
+  if (store.kind === "d1") {
+    return d1First<ProductRow>(store.db, "SELECT * FROM products WHERE slug = ?", [slug]);
+  }
+  return (
+    (store.db.prepare("SELECT * FROM products WHERE slug = ?").get(slug) as ProductRow | undefined) ??
+    null
+  );
+}
+
+async function ensureSplitCandleCatalog(
+  store: { kind: "d1"; db: D1Like } | { kind: "node"; db: NodeSqlite },
+) {
+  if ((await readMeta(store, PAIR_TRIO_SPLIT_KEY)) === "1") return;
+
+  const seeded = seededProducts();
+  const pair = seeded.find((product) => product.slug === "monolith-concrete-candle-pair");
+  const trio = seeded.find((product) => product.slug === "monolith-concrete-candle-trio");
+  if (!pair || !trio) return;
+
+  const existingPair = await findProductBySlug(store, pair.slug);
+  if (!existingPair) {
+    await insertProduct(store, pair);
+  }
+
+  const existingTrio = await findProductBySlug(store, trio.slug);
+  if (existingTrio) {
+    const sql = `UPDATE products SET
+      name = ?, price_kes = ?, pair_price_kes = ?, description = ?, badge = ?,
+      image_url = ?, image_alt = ?, sort_order = ?, updated_at = ?
+      WHERE slug = ?`;
+    const params: SqlValue[] = [
+      trio.name,
+      trio.priceKes,
+      null,
+      trio.description,
+      trio.badge,
+      trio.imageUrl,
+      trio.imageAlt,
+      trio.sortOrder,
+      new Date().toISOString(),
+      trio.slug,
+    ];
+    if (store.kind === "d1") await d1Run(store.db, sql, params);
+    else store.db.prepare(sql).run(...params);
+  }
+
+  await writeMeta(store, PAIR_TRIO_SPLIT_KEY, "1");
 }
 
 async function ensureDefaultSettings(

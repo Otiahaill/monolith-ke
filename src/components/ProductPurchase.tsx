@@ -49,6 +49,12 @@ export function ProductPurchase({ product }: { product: Product }) {
       });
       return;
     }
+    const pairOrTrio =
+      product.slug === "monolith-concrete-candle-pair"
+        ? { label: "Pair of 2", kind: "pair" as const }
+        : product.slug === "monolith-concrete-candle-trio"
+          ? { label: "Trio of 3", kind: "trio" as const }
+          : null;
     addItem({
       key: `${product.id}:default`,
       productId: product.id,
@@ -56,8 +62,10 @@ export function ProductPurchase({ product }: { product: Product }) {
       name: product.name,
       imageUrl: product.imageUrl,
       unitPriceKes: unitPrice,
-      variantLabel: product.supportsVipPass ? "Full lamp" : "Standard",
-      kind: product.supportsVipPass ? "lamp" : "product",
+      variantLabel: product.supportsVipPass
+        ? "Full lamp"
+        : pairOrTrio?.label ?? "Standard",
+      kind: product.supportsVipPass ? "lamp" : pairOrTrio?.kind ?? "product",
       quantity,
       preorderNote: product.supportsVipPass ? "Batch 01 pre-order — ships in 14 days" : undefined,
     });

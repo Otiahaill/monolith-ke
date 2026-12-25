@@ -10,6 +10,19 @@ function defaultBagKey(product: Product) {
   return `${product.id}:default`;
 }
 
+function defaultVariant(product: Product): { label: string; kind: BagItem["kind"] } {
+  if (product.slug === "monolith-concrete-candle-pair") {
+    return { label: "Pair of 2", kind: "pair" };
+  }
+  if (product.slug === "monolith-concrete-candle-trio" || product.pairPriceKes) {
+    return { label: "Trio of 3", kind: "trio" };
+  }
+  if (product.category === "lamps" || product.supportsVipPass) {
+    return { label: "Full lamp", kind: "lamp" };
+  }
+  return { label: "Standard", kind: "product" };
+}
+
 function vipBagKey(product: Product) {
   return `${product.id}:vip-pass`;
 }
@@ -59,19 +72,7 @@ export function ProductCard({ product }: { product: Product }) {
   const vipPrice = product.vipPassPriceKes ?? 500;
 
   function addDefault() {
-    if (product.pairPriceKes) {
-      addItem({
-        key: defaultKey,
-        productId: product.id,
-        slug: product.slug,
-        name: product.name,
-        imageUrl: product.imageUrl,
-        unitPriceKes: product.priceKes,
-        variantLabel: "Trio",
-        kind: "trio",
-      });
-      return;
-    }
+    const variant = defaultVariant(product);
     addItem({
       key: defaultKey,
       productId: product.id,
@@ -79,8 +80,8 @@ export function ProductCard({ product }: { product: Product }) {
       name: product.name,
       imageUrl: product.imageUrl,
       unitPriceKes: product.priceKes,
-      variantLabel: isLamp ? "Full lamp" : "Standard",
-      kind: isLamp ? "lamp" : "product",
+      variantLabel: variant.label,
+      kind: variant.kind,
       preorderNote: isLamp ? "Batch 01 pre-order — ships in 14 days" : undefined,
     });
   }
@@ -115,6 +116,7 @@ export function ProductCard({ product }: { product: Product }) {
             ? `Pair ${formatKes(product.pairPriceKes)} · Trio ${formatKes(product.priceKes)}`
             : formatKes(product.priceKes)}
         </p>
+        <p className="muted card-copy">{product.description}</p>
         <p className="note">{product.availability}</p>
         {isLamp ? (
           <p className="note">
