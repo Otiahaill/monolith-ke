@@ -1,11 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
 import { formatKes } from "@/lib/money";
 import { buildOrderMessage, whatsappHref } from "@/lib/whatsapp";
 import { useStore } from "./StoreProvider";
 
 export function FloatingBag() {
   const { bagCount, subtotalKes, setDrawerOpen, pulse } = useStore();
+
+  useEffect(() => {
+    document.body.classList.toggle("has-bag", bagCount >= 1);
+    return () => document.body.classList.remove("has-bag");
+  }, [bagCount]);
+
   if (bagCount < 1) return null;
   return (
     <button

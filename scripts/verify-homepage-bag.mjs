@@ -67,7 +67,8 @@ async function runJourney(browser, viewport, label) {
     );
 
     if (viewport.width === 390) {
-      await diagonal.scrollIntoViewIfNeeded();
+      await diagonal.evaluate((node) => node.scrollIntoView({ block: "start" }));
+      await page.evaluate(() => window.scrollBy(0, 360));
       await page.screenshot({
         path: path.join(ARTIFACTS, "mobile-home-cards.png"),
         fullPage: false,
@@ -97,8 +98,9 @@ async function runJourney(browser, viewport, label) {
     );
 
     if (viewport.width === 1280) {
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.locator("#candles").scrollIntoViewIfNeeded();
+      await page.locator("#candles .card-actions").first().evaluate((node) => {
+        node.scrollIntoView({ block: "center" });
+      });
       await page.screenshot({
         path: path.join(ARTIFACTS, "desktop-home-bag.png"),
         fullPage: false,
@@ -119,7 +121,9 @@ async function runJourney(browser, viewport, label) {
       drawerText.slice(0, 240).replace(/\s+/g, " "),
     );
 
-    const diagonalLine = page.getByTestId("bag-line-prod_diagonal:default");
+    const diagonalLine = page.locator("[data-testid^='bag-line-']", {
+      hasText: "Raw Diagonal Concrete Pillar Candle",
+    }).first();
     await diagonalLine.getByRole("button", { name: "Increase Raw Diagonal Concrete Pillar Candle" }).click();
     let totals = (await page.getByTestId("bag-totals").innerText()).replace(/\s+/g, " ");
     record(
@@ -150,6 +154,7 @@ async function runJourney(browser, viewport, label) {
     );
 
     if (viewport.width === 390) {
+      await page.locator("[data-testid^='bag-line-']", { hasText: "VIP Reservation Pass" }).first().scrollIntoViewIfNeeded();
       await page.screenshot({
         path: path.join(ARTIFACTS, "mobile-bag-drawer.png"),
         fullPage: false,
