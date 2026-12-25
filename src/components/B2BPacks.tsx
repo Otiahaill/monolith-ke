@@ -68,8 +68,10 @@ function B2BPackCard({ pack }: { pack: B2BPack }) {
 
   return (
     <article className="card" data-testid={`b2b-card-${pack.slug}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={pack.imageUrl} alt={pack.imageAlt} />
+      <div className="card-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={pack.imageUrl} alt={pack.imageAlt} />
+      </div>
       <div className="card-body">
         <span className="badge">{pack.badge}</span>
         <h3>{pack.name}</h3>
