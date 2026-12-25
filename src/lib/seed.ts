@@ -1,0 +1,150 @@
+import type { Product, StoreSettings } from "./types";
+import {
+  DEFAULT_BATCH_REMAINING,
+  DEFAULT_BATCH_TOTAL,
+  DEFAULT_WHATSAPP,
+  VIP_PASS_PRICE_KES,
+} from "./constants";
+
+const now = () => new Date().toISOString();
+
+export const DEFAULT_SETTINGS: StoreSettings = {
+  whatsappNumber: DEFAULT_WHATSAPP,
+  batchRemaining: DEFAULT_BATCH_REMAINING,
+  batchTotal: DEFAULT_BATCH_TOTAL,
+};
+
+export function seededProducts(): Product[] {
+  const stamp = now();
+  return [
+    {
+      id: "prod_diagonal",
+      slug: "raw-diagonal-concrete-pillar-candle",
+      name: "Raw Diagonal Concrete Pillar Candle",
+      category: "candles",
+      priceKes: 1800,
+      pairPriceKes: null,
+      description:
+        "A half-cast raw concrete cylinder with a diagonal fracture, finished with hand-poured ivory wax and a cotton wick. Ready to ship, with gift-ready kraft wrap and three signature Monolith stickers.",
+      badge: "Ships in 48h",
+      availability: "In stock",
+      stock: 24,
+      imageUrl: "/images/products/raw-diagonal-pillar.jpg",
+      imageAlt:
+        "Raw grey concrete pillar candle with a diagonal fracture and ivory wax on a wooden ledge",
+      supportsVipPass: false,
+      vipPassPriceKes: null,
+      sortOrder: 10,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+    {
+      id: "prod_trio",
+      slug: "monolith-concrete-candle-trio",
+      name: "Monolith Concrete Candle Trio",
+      category: "candles",
+      priceKes: 4600,
+      pairPriceKes: 3200,
+      description:
+        "Lit half-concrete, half-ivory-wax cylinder candles for dining tables, Airbnbs, and warm ambient corners. The trio is KES 4,600. A pair is available at KES 3,200. Ready to ship.",
+      badge: "Best Value · Free Nairobi Delivery",
+      availability: "In stock",
+      stock: 12,
+      imageUrl: "/images/products/candle-trio.jpg",
+      imageAlt: "Three lit concrete and ivory wax cylinder candles arranged on a pale table",
+      supportsVipPass: false,
+      vipPassPriceKes: null,
+      sortOrder: 20,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+    {
+      id: "prod_obsidian",
+      slug: "obsidian-fracture-concrete-cube-candle",
+      name: "Obsidian Fracture Concrete Cube Candle",
+      category: "candles",
+      priceKes: 2000,
+      pairPriceKes: null,
+      description:
+        "A dramatic dark charcoal concrete cube with a jagged mountain-ridge fracture, poured with cream wax along the break. Ready to ship from the Nairobi studio.",
+      badge: "Ships in 48h",
+      availability: "In stock",
+      stock: 14,
+      imageUrl: "/images/products/obsidian-fracture-cube.jpg",
+      imageAlt:
+        "Dark charcoal concrete cube candle with cream wax poured along a jagged fracture",
+      supportsVipPass: false,
+      vipPassPriceKes: null,
+      sortOrder: 30,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+    {
+      id: "prod_cube_cylinder",
+      slug: "cube-cylinder-concrete-edison-lamp",
+      name: "Cube & Cylinder Concrete Edison Lamp",
+      category: "lamps",
+      priceKes: 4500,
+      pairPriceKes: null,
+      description:
+        "Founding Batch 01. Raw matte cast-concrete cube and cylinder bases with warm vintage Edison filament bulbs. Order the full lamp, or reserve with a KES 500 refundable VIP pass. Ships in 14 days.",
+      badge: "Batch 01 Pre-Order · 14 Days",
+      availability: "Pre-order",
+      stock: 10,
+      imageUrl: "/images/products/cube-cylinder-lamps.jpg",
+      imageAlt: "Raw concrete cube and cylinder lamps with glowing Edison filament bulbs",
+      supportsVipPass: true,
+      vipPassPriceKes: VIP_PASS_PRICE_KES,
+      sortOrder: 40,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+    {
+      id: "prod_globe",
+      slug: "monolith-cube-globe-lamp",
+      name: "Monolith Cube Globe Lamp",
+      category: "lamps",
+      priceKes: 4500,
+      pairPriceKes: null,
+      description:
+        "A minimalist hand-cast architectural concrete cube with a warm amber G95 Edison globe bulb. Founding Batch 01, strictly limited, ships in 14 days. Reserve with a KES 500 refundable VIP pass.",
+      badge: "Batch 01 Pre-Order · 14 Days",
+      availability: "Pre-order",
+      stock: 10,
+      imageUrl: "/images/products/cube-globe-lamp.jpg",
+      imageAlt: "Hand-cast concrete cube lamp with a glowing amber G95 Edison globe bulb",
+      supportsVipPass: true,
+      vipPassPriceKes: VIP_PASS_PRICE_KES,
+      sortOrder: 50,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+    {
+      id: "prod_rebar",
+      slug: "brutalist-rebar-pillar-edison-lamp",
+      name: "Brutalist Rebar Pillar Edison Lamp",
+      category: "lamps",
+      priceKes: 6500,
+      pairPriceKes: null,
+      description:
+        "Limited architectural edition. A tall cast-concrete monolith fractured to expose raw steel reinforcement bars, framing a suspended warm Edison filament bulb. Ships in 14 days. Reserve with a KES 500 refundable VIP pass.",
+      badge: "Signature · Batch 01",
+      availability: "Pre-order",
+      stock: 10,
+      imageUrl: "/images/products/rebar-pillar-lamp.jpg",
+      imageAlt:
+        "Tall concrete pillar lamp fractured to reveal steel rebar around a suspended Edison bulb",
+      supportsVipPass: true,
+      vipPassPriceKes: VIP_PASS_PRICE_KES,
+      sortOrder: 60,
+      active: true,
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
+  ];
+}
